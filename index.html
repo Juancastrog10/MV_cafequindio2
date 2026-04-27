@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vista 3D - Bolsa Café</title>
+
+    <!-- v4.2.0 según el Quick Start -->
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.2.0/model-viewer.min.js"
+    ></script>
+
+    <style>
+      body {
+        margin: 0;
+        background: #f5f0eb;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      model-viewer {
+        width: 100%;
+        max-width: 700px;
+        height: 550px;
+      }
+
+      .progress-bar {
+        display: block;
+        width: 33%;
+        height: 10px;
+        background: #e2cfc4;
+        border-radius: 25px;
+        margin: auto;
+      }
+      .progress-bar.hide {
+        display: none;
+      }
+      .update-bar {
+        background: #5c3d2e;
+        width: 0%;
+        height: 100%;
+        border-radius: 25px;
+        transition: width 0.3s;
+      }
+
+      #ar-button {
+        background: #5c3d2e;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <model-viewer
+      src="bolsa-cafe.glb"
+      alt="Bolsa de café 3D"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      camera-controls
+      touch-action="pan-y"
+      tone-mapping="neutral"
+      poster="https://www.ruufe.com/cdn/shop/articles/Cafe_Quindio.jpg?v=1706191621&width=570"
+      shadow-intensity="1"
+      auto-rotate
+      environment-image="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_08_1k.hdr"
+      exposure="1"
+    >
+      <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+      </div>
+      <button slot="ar-button" id="ar-button">Ver en tu espacio</button>
+      <div id="ar-prompt">
+        <img src="https://modelviewer.dev/shared-assets/icons/hand.png" />
+      </div>
+    </model-viewer>
+  </body>
+</html>
